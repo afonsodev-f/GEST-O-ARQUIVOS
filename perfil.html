@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Documentos</title>
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon" class="size-64" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Phosphor Icons -->
+    <link href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css">
+    <script defer src="js/perfil.js"></script>
+</head>
+
+<body class="bg-black text-white flex h-screen overflow-hidden">
+
+    <aside id="sidebar" class="w-70 p-4 flex flex-col transition-all duration-300 relative
+         bg-white/5 backdrop-blur-xl border border-white/10 overflow-hidden">
+
+
+
+
+        <!-- TOGGLE (ACIMA DO SEARCH) -->
+        <button id="toggleSidebar" class="menu-item  mb-4 text-3xl hover:text-teal-400 transition"
+            title="Abrir / Fechar menu">
+            ☰ <span class="sidebar-text font-bold text-base text-center">
+                Menu
+            </span>
+        </button>
+
+        <!-- SEARCH -->
+        <div class="mb-6 relative">
+            <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+
+            <input type="text" placeholder="Pesquisar"
+                class="w-full pl-10 pr-3 py-2 rounded search-color border-none outline-none sidebar-text text-sm" />
+        </div>
+
+        <!-- MENU -->
+        <nav class="flex-1 space-y-1 text-sm">
+
+            <a href="index.html" class="menu-item cursor-pointer">
+                <i class="text-2xl ph ph-house"></i>
+                <span class="sidebar-text">Início</span>
+            </a>
+
+
+            <a href="usuario.html" class="menu-item  cursor-pointer">
+                <i class="text-2xl ph ph-users"></i>
+                <span class="sidebar-text">Gerenciar Usuários</span>
+            </a>
+
+            <a href="departamento.html" class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-buildings"></i>
+                <span class="sidebar-text">Departamentos</span>
+            </a>
+
+            <a href="inport.html" class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-upload"></i>
+                <span class="sidebar-text">Importar</span>
+            </a>
+
+            <a href="export.html" class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-download"></i>
+                <span class="sidebar-text">Exportar</span>
+            </a>
+
+            <hr class="border-zinc-700 my-3">
+
+            <a href="documentos.html" class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-file-plus"></i>
+                <span class="sidebar-text">Criar Documento</span>
+            </a>
+
+            <a href="agente.html" class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-brain"></i>
+                <span class="sidebar-text">Agente IA</span>
+            </a>
+
+        </nav>
+
+        <!-- SAIR -->
+        <a class="menu-item logout mt-4">
+            <i class="ph ph-sign-out"></i>
+            <span class="sidebar-text">Sair</span>
+        </a>
+
+        <!-- GLOW BACKGROUND -->
+        <div class="pointer-events-none absolute -top-20 -left-20 w-32 h-32 rounded-full bg-teal-400/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 -left-10 w-24 h-24 rounded-full bg-cyan-500/20 blur-3xl">
+        </div>
+
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="flex-1 p-6 overflow-y-auto">
+
+
+        <!-- TOPBAR -->
+        <div class="flex justify-between items-center ">
+
+            <!-- LOGO -->
+            <div class=" flex items-center -ml-6">
+                <img src="assets/logo.png" alt="Logo" class=" w-28 h-28 object-contain   transition-all duration-300"
+                    id="logo" />
+                <span class=" -ml-3 font-bold text-xl text-center">
+                    Gestão de Arquivos
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <img src="https://i.pravatar.cc/40" class="rounded-full" />
+                <span>Afonso Ferraz</span>
+            </div>
+        </div>
+
+
+        <hr class="border-zinc-700  ">
+
+        <section class="max-w-8xl mx-auto mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <!-- CARD PERFIL -->
+            <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl p-6 text-center">
+
+                <div class="relative w-28 mx-auto mb-4 group cursor-pointer">
+                    <img id="avatar" src="https://i.pravatar.cc/150"
+                        class="w-28 h-28 rounded-full border border-white/20 object-cover" />
+
+                    <!-- OVERLAY -->
+                    <div class="absolute inset-0 rounded-full bg-black/50 flex items-center justify-center
+           opacity-0 group-hover:opacity-100 transition">
+                        <i class="ph ph-camera text-white text-2xl"></i>
+                    </div>
+
+                    <!-- INPUT FILE -->
+                    <input type="file" id="avatarInput" accept="image/*" class="hidden" />
+                </div>
+
+                <h3 id="profileName" class="text-lg font-semibold">Afonso Dev</h3>
+                <p id="profileRole" class="text-sm text-gray-400">Front-end Developer</p>
+
+                <button onclick="toggleEdit(true)"
+                    class="mt-4 w-full px-4 py-2 rounded bg-teal-500 text-black font-medium">
+                    <i class="ph ph-pencil"></i> Editar Perfil
+                </button>
+            </div>
+
+            <!-- FORM -->
+            <div class="md:col-span-2 bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl p-6">
+
+                <h4 class="text-lg font-semibold mb-4">Informações do Usuário</h4>
+
+                <form id="profileForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <div>
+                        <label class="text-sm text-gray-400">Nome</label>
+                        <input id="nome" disabled class="input-profile" />
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-gray-400">Email</label>
+                        <input id="email" disabled class="input-profile" />
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-gray-400">Telefone</label>
+                        <input id="telefone" disabled class="input-profile" />
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-gray-400">Departamento</label>
+                        <select id="departamento" disabled class="input-profile">
+                            <option>RH</option>
+                            <option>Financeiro</option>
+                            <option>TI</option>
+                            <option>Direção</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-gray-400">Cargo</label>
+                        <input id="cargo" disabled class="input-profile" />
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-gray-400">Status</label>
+                        <select id="status" disabled class="input-profile">
+                            <option>Ativo</option>
+                            <option>Inativo</option>
+                        </select>
+                    </div>
+
+                </form>
+
+                <!-- ACTIONS -->
+                <div id="formActions" class="hidden mt-6 flex justify-end gap-3">
+                    <button onclick="toggleEdit(false)" class="px-4 py-2 rounded bg-zinc-700">
+                        Cancelar
+                    </button>
+                    <button onclick="saveProfile()" class="px-4 py-2 rounded bg-teal-500 text-black">
+                        Salvar
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+
+
+
+
+
+
+    </main>
+
+
+</body>
+
+</html>

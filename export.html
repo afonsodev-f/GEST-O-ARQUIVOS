@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Documentos</title>
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon" class="size-64" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Phosphor Icons -->
+    <link href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css">
+    <script defer src="js/export.js"></script>
+</head>
+
+<body class="bg-black text-white flex h-screen overflow-hidden">
+
+    <aside id="sidebar" class="w-70 p-4 flex flex-col transition-all duration-300 relative
+         bg-white/5 backdrop-blur-xl border border-white/10 overflow-hidden">
+
+
+
+
+        <!-- TOGGLE (ACIMA DO SEARCH) -->
+        <button id="toggleSidebar" class="menu-item  mb-4 text-3xl hover:text-teal-400 transition"
+            title="Abrir / Fechar menu">
+            ☰ <span class="sidebar-text font-bold text-base text-center">
+                Menu
+            </span>
+        </button>
+
+        <!-- SEARCH -->
+        <div class="mb-6 relative">
+            <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+
+            <input type="text" placeholder="Pesquisar"
+                class="w-full pl-10 pr-3 py-2 rounded search-color border-none outline-none sidebar-text text-sm" />
+        </div>
+
+        <!-- MENU -->
+        <nav class="flex-1 space-y-1 text-sm">
+
+            <a href="index.html" class="menu-item cursor-pointer">
+                <i class="text-2xl ph ph-house"></i>
+                <span class="sidebar-text">Início</span>
+            </a>
+
+
+            <a href="usuario.html" class="menu-item  cursor-pointer">
+                <i class="text-2xl ph ph-users"></i>
+                <span class="sidebar-text">Gerenciar Usuários</span>
+            </a>
+
+            <a href="departamento.html" class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-buildings"></i>
+                <span class="sidebar-text">Departamentos</span>
+            </a>
+
+            <a href="inport.html" class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-upload"></i>
+                <span class="sidebar-text">Importar</span>
+            </a>
+
+            <a href="#" class="menu-item active cursor-pointer">
+                <i class="text-2xl  ph ph-download"></i>
+                <span class="sidebar-text">Exportar</span>
+            </a>
+
+            <hr class="border-zinc-700 my-3">
+
+            <a href="documentos.html" class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-file-plus"></i>
+                <span class="sidebar-text">Criar Documento</span>
+            </a>
+
+            <a href="agente.html" class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-brain"></i>
+                <span class="sidebar-text">Agente IA</span>
+            </a>
+
+        </nav>
+
+        <!-- SAIR -->
+        <a class="menu-item logout mt-4">
+            <i class="ph ph-sign-out"></i>
+            <span class="sidebar-text">Sair</span>
+        </a>
+
+        <!-- GLOW BACKGROUND -->
+        <div class="pointer-events-none absolute -top-20 -left-20 w-32 h-32 rounded-full bg-teal-400/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 -left-10 w-24 h-24 rounded-full bg-cyan-500/20 blur-3xl">
+        </div>
+
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="flex-1 p-6 overflow-y-auto">
+
+
+        <!-- TOPBAR -->
+        <div class="flex justify-between items-center ">
+
+            <!-- LOGO -->
+            <div class=" flex items-center -ml-6">
+                <img src="assets/logo.png" alt="Logo" class=" w-28 h-28 object-contain   transition-all duration-300"
+                    id="logo" />
+                <span class=" -ml-3 font-bold text-xl text-center">
+                    Gestão de Arquivos
+                </span>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="perfil.html" class="flex items-center gap-2">
+                    <img src="https://i.pravatar.cc/40" class="rounded-full" />
+                    <span>Afonso Ferraz</span>
+                </a>
+
+            </div>
+        </div>
+
+
+        <hr class="border-zinc-700  ">
+
+        <section class="max-w-7xl mx-auto mt-6">
+
+            <!-- HEADER -->
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold flex items-center gap-2">
+                    <i class="ph ph-download-simple text-teal-400"></i>
+                    Exportar Documentos
+                </h2>
+                <p class="text-sm text-gray-400">
+                    Selecione os documentos e escolha o formato de exportação
+                </p>
+            </div>
+
+            <!-- AÇÕES -->
+            <div class="flex flex-col md:flex-row gap-4 md:items-center md:justify-between mb-4">
+
+                <!-- FORMATO -->
+                <select id="exportFormat"
+                    class="px-4 py-2 rounded-lg bg-white/10 border border-white/10 outline-none text-sm">
+                    <option value="pdf">PDF</option>
+                    <option value="docx">Word (DOCX)</option>
+                    <option value="xlsx">Excel (XLSX)</option>
+                    <option value="zip">ZIP</option>
+                </select>
+
+                <!-- BOTÃO -->
+                <button id="exportBtn" class="flex items-center gap-2 px-5 py-2 rounded-lg
+             bg-teal-500 hover:bg-teal-600 transition text-black font-medium">
+                    <i class="ph ph-download"></i>
+                    Exportar Selecionados
+                </button>
+            </div>
+
+            <!-- TABELA -->
+            <div class="border border-white/10 rounded-xl overflow-hidden  backdrop-blur-md">
+                <table class="w-full text-sm">
+                    <thead class="bg-white/10 text-gray-300">
+                        <tr>
+                            <th class="p-3">
+                                <input type="checkbox" id="selectAll" />
+                            </th>
+                            <th class="p-3 text-left">Documento</th>
+                            <th class="text-left">Tipo</th>
+                            <th class="text-left">Tamanho</th>
+                            <th class="text-left">Data</th>
+                        </tr>
+                    </thead>
+                    <tbody id="exportTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+
+
+
+
+
+
+    </main>
+
+
+</body>
+
+</html>

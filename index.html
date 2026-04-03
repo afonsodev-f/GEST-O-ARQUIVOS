@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Gestão de Arquivos</title>
+    <link
+      rel="shortcut icon"
+      href="assets/logo.png"
+      type="image/x-icon"
+      class="size-64"
+    />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Phosphor Icons -->
+    <link href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css">
+    <script defer src="js/app.js"></script>
+</head>
+<style>
+  /* Reset básico */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body, html {
+    height: 100%;
+    font-family: 'Arial', sans-serif;
+  }
+
+  /* Preloader */
+  #preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+  }
+
+  /* Pasta de arquivo */
+  .folder {
+    width: 200px;
+    height: 100px;
+    background: #fbc02d;
+    border-radius: 4px 4px 6px 6px;
+    position: relative;
+    animation: bounce 0.8s infinite alternate;
+  }
+
+  /* Aba da pasta */
+  .folder::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 0;
+    width: 50px;
+    height: 12px;
+    background: #fdd835;
+    border-radius: 4px 4px 0 0;
+  }
+
+  /* Documentos dentro da pasta */
+  .document {
+    width: 10px;
+    height: 14px;
+    background: #fff;
+    position: absolute;
+    bottom: 6px;
+    left: 12px;
+    border-radius: 2px;
+    animation: docUp 1s infinite alternate;
+  }
+
+  .document:nth-child(2) { left: 28px; animation-delay: 0.2s; }
+  .document:nth-child(3) { left: 44px; animation-delay: 0.4s; }
+
+  @keyframes docUp {
+    0% { transform: translateY(0); opacity: 0.3; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-20px); opacity: 0.3; }
+  }
+
+  /* Animação de bounce da pasta */
+  @keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+  }
+
+  /* Texto animado */
+  .loading-text {
+    margin-top: 20px;
+    color: #fff;
+    font-size: 18px;
+    letter-spacing: 1px;
+    animation: blink 1.2s infinite;
+  }
+
+  @keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+  }
+
+  /* Fade-out */
+  .fade-out {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease;
+  }
+</style>
+<body class="bg-black text-white flex h-screen overflow-hidden">
+
+
+<!-- Preloader -->
+<div id="preloader">
+  <div class="folder">
+    <div class="document"></div>
+    <div class="document"></div>
+    <div class="document"></div>
+  </div>
+  <div class="loading-text">Gestão de Arquivos</div>
+</div>
+
+
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="w-70 p-4 flex flex-col transition-all duration-300 relative
+         bg-white/5 backdrop-blur-xl border border-white/10
+         ">
+
+
+
+
+        <!-- TOGGLE (ACIMA DO SEARCH) -->
+        <button id="toggleSidebar" class="menu-item  mb-4 text-3xl hover:text-teal-400 transition"
+            title="Abrir / Fechar menu">
+            ☰ <span class="sidebar-text font-bold text-base text-center">
+                Menu
+            </span>
+        </button>
+
+        <!-- SEARCH -->
+        <div class="mb-6 relative">
+            <i class=" ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+
+            <input type="text" placeholder="Pesquisar"
+                class=" w-full pl-10 pr-3 py-2 rounded search-color border-none outline-none sidebar-text text-sm" />
+        </div>
+
+        <!-- MENU -->
+        <nav class="flex-1 space-y-1 text-sm">
+
+            
+            <a href="#" class="menu-item active cursor-pointer">
+                <i class="text-2xl ph ph-house"></i>
+                <span class="sidebar-text">Início</span>
+            </a>
+
+            <a href="usuario.html" class="menu-item  cursor-pointer">
+                <i class="text-2xl ph ph-users"></i>
+                <span class="sidebar-text">Gerenciar Usuários</span>
+            </a>
+
+            <a href="departamento.html" class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-buildings"></i>
+                <span class="sidebar-text">Departamentos</span>
+            </a>
+
+            <a href="inport.html" class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-upload"></i>
+                <span class="sidebar-text">Importar</span>
+            </a>
+
+            <a href="export.html"  class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-download"></i>
+                <span class="sidebar-text">Exportar</span>
+            </a>
+
+            <hr class="border-zinc-700 my-3">
+
+            <a href="#" class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-file-plus"></i>
+                <span class="sidebar-text">Criar Documento</span>
+            </a>
+
+            <a href="agente.html" class="menu-item cursor-pointer">
+                <i class="text-2xl  ph ph-brain"></i>
+                <span class="sidebar-text">Agente IA</span>
+            </a>
+
+        </nav>
+
+        <!-- SAIR -->
+        <a class="menu-item logout mt-4 cursor-pointer">
+            <i class="ph ph-sign-out"></i>
+            <span class="sidebar-text">Sair</span>
+        </a>
+
+        <!-- GLOW BACKGROUND -->
+        <div class="pointer-events-none absolute -top-20 -left-20 w-32 h-32 rounded-full bg-teal-400/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 -left-10 w-24 h-24 rounded-full bg-cyan-500/20 blur-3xl">
+        </div>
+
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="flex-1 p-6 overflow-y-auto">
+        <!-- LOGO -->
+
+        <!-- TOPBAR -->
+        <div class="flex justify-between items-center ">
+
+
+            <div class=" flex items-center -ml-6">
+                <img src="assets/logo.png" alt="Logo" class=" w-28 h-28 object-contain   transition-all duration-300"
+                    id="logo" />
+                <span class=" -ml-3 font-bold text-xl text-center">
+                    Gestão de Arquivos
+                </span>
+            </div>
+
+            <div  class="flex items-center gap-2">
+                <a href="perfil.html" class="flex items-center gap-2">
+                     <img  src="https://i.pravatar.cc/40" class="rounded-full" />
+                <span>Afonso Ferraz</span>
+                </a>
+               
+            </div>
+        </div>
+
+
+        <hr class="border-zinc-700  ">
+
+        <!-- CARDS -->
+        <section class="mt-4 grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="card border-color">
+                <img src="assets/icons/Group.png" alt="">
+                200
+                <span>Usuários</span>
+            </div>
+            <div class="card border-color">
+                <img src="assets/icons/Group (1).png" alt="">
+                300
+                <span>Documentos</span>
+            </div>
+            <div class="card border-color">
+                <img src="assets/icons/Group (2).png" alt="">
+                400
+                <span>Atividades</span>
+            </div>
+            <div class="card border-color">
+                <img src="assets/icons/Group (3).png" alt="">
+                400
+                <span>Memória</span>
+            </div>
+        </section>
+
+        <!-- GRÁFICOS -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <section class="border-color rounded-xl p-4 mb-8">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-semibold text-lg">Atividades Mensais</h3>
+
+                    <select id="chartType" class="bg-zinc-800 text-sm px-2 py-1 rounded outline-none">
+                        <option value="line">Linha</option>
+                        <option value="bar">Barras</option>
+                    </select>
+                </div>
+
+                <canvas id="activityChart" height="120"></canvas>
+            </section>
+
+            <!-- Chart.js CDN -->
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+            <section class="border-color rounded-xl p-4 mb-8">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-semibold text-lg">Estado dos Documentos</h3>
+
+                    <button id="updateDonut" class="text-sm bg-zinc-800 px-3 py-1 rounded hover:bg-zinc-700">
+                        Atualizar
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-center">
+                    <div class="w-64 h-64">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+        <section class="border-color rounded-xl overflow-hidden mt-6">
+
+            <!-- HEADER -->
+            <div
+                class="p-4 border-b border-zinc-800 flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+                <h3 class="font-semibold text-lg">Utilizadores</h3>
+
+                <div class="flex gap-2 relative">
+
+                    <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+
+                    <input id="searchInput" type="text" placeholder="Pesquisar..."
+                        class="w-full pl-10 pr-3 px-3 py-2 search-color rounded border-none outline-none text-sm" />
+
+                </div>
+
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead class="bg-zinc-800 text-gray-300">
+                        <tr>
+                            <th onclick="sortTable('nome')" class="p-3 cursor-pointer text-left">Nome ⬍</th>
+                            <th onclick="sortTable('email')" class="cursor-pointer text-left">Email ⬍</th>
+                            <th onclick="sortTable('telefone')" class="cursor-pointer text-left">Telefone ⬍</th>
+                            <th onclick="sortTable('status')" class="cursor-pointer text-left">Status ⬍</th>
+                            <th class="p-3 text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="p-4  flex justify-between items-center text-sm">
+                <span id="paginationInfo"></span>
+                <div class="flex gap-2">
+                    <button onclick="prevPage()" class="px-3 py-1 bg-zinc-800 rounded">◀</button>
+                    <button onclick="nextPage()" class="px-3 py-1 bg-zinc-800 rounded">▶</button>
+                </div>
+            </div>
+
+        </section>
+
+
+    </main>
+</body>
+
+</html>
